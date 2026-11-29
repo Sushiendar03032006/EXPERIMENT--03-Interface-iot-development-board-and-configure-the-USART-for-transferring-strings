@@ -1,23 +1,22 @@
 # EXPERIMENT--03-INTERFACING IOT DEVELOPMENT BOARD AND CONFIGURE USART FOR TRANSFERRING STRINGS 
 
 
+**NAME: Sushiendar M**
+  
+**ROLL NO: 212223040217** 
 
-### NAME: Sushiendar M
+**DEPARTMENT: Computer Science and Engineering**
 
-### ROLL NO: 212223040217
-
-### DEPARTMENT: CSE
-
-## Aim:
+# Aim:
 
 To Interface iot development board for configuring the usart and transfer strings through it 
 
-## Components required: 
+# Components required: 
 
 STM32 CUBE IDE, ARM IOT development board,  STM programmer tool, Serial port utility tool 
 
 
-## Theory 
+# Theory 
 
 The full form of an ARM is an advanced reduced instruction set computer (RISC) machine, and it is a 32-bit processor architecture expanded by ARM holdings. The applications of an ARM processor include several microcontrollers as well as processors. The architecture of an ARM processor was licensed by many corporations for designing ARM processor-based SoC products and CPUs. This allows the corporations to manufacture their products using ARM architecture. Likewise, all main semiconductor companies will make ARM-based SOCs such as Samsung, Atmel, TI etc.
 
@@ -27,7 +26,7 @@ UART (Universal Asynchronous Receiver-Transmitter) is a serial communication pro
 UART transmits and receives data asynchronously, meaning there is no shared clock signal between the sender and receiver. Instead, both devices must agree on a predefined baud rate (speed of communication).
 
 
-## Procedure
+# Procedure
 
 1. Click on STM 32 CUBE IDE, the following screen will appear
    
@@ -89,117 +88,52 @@ UART transmits and receives data asynchronously, meaning there is no shared cloc
 14. Check for execution of the output using run option.
 
 
-## STM 32 CUBE PROGRAM :
-
-```
+# STM 32 CUBE PROGRAM :
+```c
 #include "main.h"
-#include<stdio.h>
-#if defined(__GNUC__)
-#define PUTCHAR_PROTOTYPE int __io_putchar(int ch)
-#endif
+#include "stdio.h"
 UART_HandleTypeDef huart2;
+int __io_putchar(int ch)
+{
+  HAL_UART_Transmit(&huart2, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
+  return ch;
+}
+
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_USART2_UART_Init(void);
+
 int main(void)
 {
   HAL_Init();
   SystemClock_Config();
+
   MX_GPIO_Init();
   MX_USART2_UART_Init();
+  
   while (1)
   {
-      printf("AADHAV S\n");
-      printf("B.TECH(IT)");
-      HAL_Delay(2000);
+   
+     printf("Saveetha Engineering College\n");
+     HAL_Delay(500);
   }
 }
-PUTCHAR_PROTOTYPE
-{
-	HAL_UART_Transmit(&huart2, (uint8_t *)&ch, 1, 0xFFFF);
-	return ch;
-}
-void SystemClock_Config(void)
-{
-  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
-  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
-  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE2);
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_MSI;
-  RCC_OscInitStruct.MSIState = RCC_MSI_ON;
-  RCC_OscInitStruct.MSICalibrationValue = RCC_MSICALIBRATION_DEFAULT;
-  RCC_OscInitStruct.MSIClockRange = RCC_MSIRANGE_6;
-  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
-  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK3|RCC_CLOCKTYPE_HCLK
-                              |RCC_CLOCKTYPE_SYSCLK|RCC_CLOCKTYPE_PCLK1
-                              |RCC_CLOCKTYPE_PCLK2;
-  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_MSI;
-  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
-  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
-  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
-  RCC_ClkInitStruct.AHBCLK3Divider = RCC_SYSCLK_DIV1;
-
-  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK)
-  {
-    Error_Handler();
-  }
-}
-static void MX_USART2_UART_Init(void)
-{ 
-  huart2.Instance = USART2;
-  huart2.Init.BaudRate = 115200;
-  huart2.Init.WordLength = UART_WORDLENGTH_8B;
-  huart2.Init.StopBits = UART_STOPBITS_1;
-  huart2.Init.Parity = UART_PARITY_NONE;
-  huart2.Init.Mode = UART_MODE_TX_RX;
-  huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
-  huart2.Init.OverSampling = UART_OVERSAMPLING_16;
-  huart2.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
-  huart2.Init.ClockPrescaler = UART_PRESCALER_DIV1;
-  huart2.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
-  if (HAL_UART_Init(&huart2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_UARTEx_SetTxFifoThreshold(&huart2, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_UARTEx_SetRxFifoThreshold(&huart2, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_UARTEx_DisableFifoMode(&huart2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  
-}
-static void MX_GPIO_Init(void)
-{  
-  __HAL_RCC_GPIOA_CLK_ENABLE();
-}
-void Error_Handler(void)
-{  
-  __disable_irq();
-  while (1)
-  {
-  }
-}
-#ifdef  USE_FULL_ASSERT
-void assert_failed(uint8_t *file, uint32_t line)
-{
-  
-}
-#endif 
 ```
 
-## Output screen shots of Serial port utility   :
- 
-<img width="1798" height="875" alt="image" src="https://github.com/user-attachments/assets/6f6b360e-d99d-415e-9ad4-3d7649c94dc4" />
+# Output 
+## STM32 Board
+<img width="1600" height="1200" alt="WhatsApp Image 2026-11-17 at 2 16 27 PM" src="https://github.com/user-attachments/assets/48e3f599-d6e1-4e69-a6bc-c757d9e11508" />
+
+## STM32 Cube Programmer
+<img width="1363" height="739" alt="Screenshot 2026-11-17 132845" src="https://github.com/user-attachments/assets/26178c97-b94e-4029-93d6-b7f1a5b2986d" />
+
+## Serial port utility   :
+
+<img width="1363" height="765" alt="Screenshot 2026-11-17 133145" src="https://github.com/user-attachments/assets/6aceefe7-ccd2-437f-b278-a8a288e1b6fc" />
+
+<img width="1365" height="762" alt="Screenshot 2026-11-17 133046" src="https://github.com/user-attachments/assets/7bb6f6b3-4e3d-486c-a549-acadf42b02da" />
+
+
 
  
  
